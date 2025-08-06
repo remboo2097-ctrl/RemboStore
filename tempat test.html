@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemesanan Sosial Media</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    select, input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .info {
+      background: #f0f4ff;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>RemboStore</h2>
+    <h2>Pesan Layanan Sosial Media</h2>
+
+    <label for="kategori">Kategori</label>
+    <select id="kategori" onchange="updateLayanan()">
+      <option value="">Pilih Kategori</option>
+      <option value="tiktok_followers">TikTok Followers</option>
+      <option value="tiktok_like">TikTok Like</option>
+      <option value="tiktok_views">TikTok Views</option>
+      <option value="instagram_followers">Instagram Followers</option>
+      <option value="instagram_like">Instagram Like</option>
+      <option value="instagram_views">Instagram Views</option>
+      <option value="canva_premium">Canva Premium</option>
+      <option value="capcut_premium">Capcut Premium</option>
+      <option value="youtube_premium">Youtube Premium</option>
+    </select>
+
+    <label for="layanan">Layanan</label>
+    <select id="layanan" onchange="updateHarga()">
+      <option value="">Pilih Layanan</option>
+    </select>
+
+    <div class="info">
+      <strong>HARGA:</strong>
+      <div id="harga">Rp -</div>
+      <hr>
+      <strong>DESKRIPSI:</strong>
+      <div>Masukkan Link akun Anda (followers)</div>
+      <div>Masukkan Link Video Anda (like & Views)</div>
+      <div>Masukan gmail (canva & yt)</div>
+      <div>ketik skip (capcut)</div>
+      <hr>
+      <strong>WAKTU RATA-RATA:</strong>
+      <div id="waktu">-</div>
+    </div>
+
+    <input type="text" id="username" placeholder="Masukkan link Anda">
+
+    <div class="info"><strong>AKUN JANGAN DI PRIVATE</strong></div>
+
+    <button onclick="pesanSekarang()">Pesan Sekarang</button>
+  </div>
+
+  <script>
+    const dataKategori = {
+      tiktok_followers: {
+        layanan: {
+          "100 Followers": 4500,
+          "150 Followers": 5000,
+          "200 Followers": 10000,
+          "300 Followers": 13000,
+          "400 Followers": 16000,
+          "500 Followers": 18500,
+          "600 Followers": 21500,
+          "700 Followers": 24500,
+          "800 Followers": 27000,
+          "900 Followers": 30000,
+          "1000 Followers": 32000,
+          "2000 Followers": 62000,
+          "3000 Followers": 85000,
+          "4000 Followers": 120000,
+          "5000 Followers": 140000,
+        },
+        waktu: "1-2 jam"
+      },
+      tiktok_like: {
+        layanan: {
+          "200 Likes": 1300,
+          "300 Likes": 1600,
+          "400 Likes": 1900,
+          "500 Likes": 2500,
+          "1000 Likes": 5000,
+          "2000 Likes": 8000,
+          "4000 Likes": 10000,
+          "5000 Likes": 14500,
+          "6000 Likes": 16000,
+          "7000 Likes": 18000,
+          "8000 Likes": 20000,
+          "9000 Likes": 22500,
+          "10000 Likes": 25500,
+          "20000 Likes": 28000,
+          "30000 Likes": 30000,
+          "40000 Likes": 35000,
+          "50000 Likes": 40000,
+        },
+        waktu: "30-60 menit"
+      },
+      tiktok_views: {
+        layanan: {
+          "1000 Views": 400,
+          "2000 Views": 500,
+          "5000 Views": 1000,
+          "10000 Views": 2000,
+          "20000 Views": 3000,
+          "30000 Views": 5000,
+          "40000 Views": 6000,
+          "50000 Views": 7000,
+          "100.000 Views": 9000,
+          "200.000 Views": 15000,
+          "300.000 Views": 20000,
+        },
+        waktu: "5-15 menit"
+      },
+      instagram_followers: {
+        layanan: {
+          "100 Followers": 7000,
+          "150 Followers": 7500,
+          "200 Followers": 11000,
+          "300 Followers": 14000,
+          "400 Followers": 17000,
+          "500 Followers": 21000,
+          "600 Followers": 25000,
+          "700 Followers": 28000,
+          "800 Followers": 30000,
+          "900 Followers": 35000,
+          "1000 Followers": 40000,
+        },
+        waktu: "2-4 jam"
+      },
+      instagram_like: {
+        layanan: {
+          "1000 Likes": 2000,
+          "2000 Likes": 3000,
+          "3000 Likes": 4000,
+          "4000 Likes": 5000,
+          "5000 Likes": 6000,
+          "6000 Likes": 7000,
+          "7000 Likes": 8000,
+          "8000 Likes": 9000,
+          "9000 Likes": 9500,
+          "10000 Likes": 10000,
+          "20000 Likes": 15000,
+          "30000 Likes": 20000,
+          "40000 Likes": 25000,
+          "50000 Likes": 30000,
+        },
+        waktu: "1-2 jam"
+      },
+      instagram_views: {
+        layanan: {
+          "1000 Views": 700,
+          "2000 Views": 800,
+          "5000 Views": 1000,
+          "10000 Views": 2000,
+          "20000 Views": 3000,
+          "30000 Views": 5000,
+          "40000 Views": 6000,
+          "50000 Views": 7000,
+          "100.000 Views": 10000,
+          "200.000 Views": 15000,
+          "300.000 Views": 20000,
+        },
+        waktu: "10-20 menit"
+      },
+      canva_premium: {
+        layanan: {
+          "CANVA 1 BULAN": 5000,
+          "CANVA 3 BULAN": 9000,
+          "CANVA 1 TAHUN": 13000,
+          "CANVA LIFETIME": 20000,
+        },
+        waktu: "5 menit"
+      },
+      capcut_premium: {
+        layanan: {
+          "CAPCUT 7H SHAR": 10000,
+          "CAPCUT 1B SHAR": 15000,
+          "CAPCUT 7H PRIVT": 14000,
+          "CAPCUT 1B PRIVT": 45000,
+        },
+        waktu: "5 menit"
+      },
+      youtube_premium: {
+        layanan: {
+          "FAMPLAN 1 BULAN": 6000,
+          "FAMPLAN 2 BULAN": 10000,
+          "INDPLAN 1 BULAN": 11000,
+          "INDPLAN 2 BULAN": 12000,
+        },
+        waktu: "5 menit"
+      },
+    };
+
+    function updateLayanan() {
+      const kategori = document.getElementById("kategori").value;
+      const layananSelect = document.getElementById("layanan");
+      const hargaEl = document.getElementById("harga");
+      const waktuEl = document.getElementById("waktu");
+
+      layananSelect.innerHTML = '<option value="">Pilih Layanan</option>';
+
+      if (!kategori || !dataKategori[kategori]) return;
+
+      const layananList = dataKategori[kategori].layanan;
+      for (let nama in layananList) {
+        const harga = layananList[nama];
+        const option = document.createElement("option");
+        option.value = harga;
+        option.text = nama;
+        layananSelect.appendChild(option);
+      }
+
+      // Reset harga & waktu
+      hargaEl.textContent = "Rp -";
+      waktuEl.textContent = dataKategori[kategori].waktu || "-";
+    }
+
+    function updateHarga() {
+      const harga = document.getElementById("layanan").value;
+      document.getElementById("harga").textContent = harga ? `Rp ${parseInt(harga).toLocaleString()}` : "Rp -";
+    }
+
+    function pesanSekarang() {
+      const kategoriEl = document.getElementById("kategori");
+      const layananEl = document.getElementById("layanan");
+      const username = document.getElementById("username").value;
+
+      if (!kategoriEl.value || !layananEl.value || !username) {
+        alert("Mohon lengkapi semua data terlebih dahulu.");
+        return;
+      }
+
+      const kategoriText = kategoriEl.options[kategoriEl.selectedIndex].text;
+      const layananText = layananEl.options[layananEl.selectedIndex].text;
+      const hargaText = layananEl.value;
+
+      const pesan = `Halo admin, saya ingin memesan:\nKategori: ${kategoriText}\nLayanan: ${layananText}\nUsername: ${username}\nTotal Harga: Rp ${parseInt(hargaText).toLocaleString()}\n*Mohon kirimkan QR untuk pembayaran, saya siap bayar sekarang!*`;
+      const noWa = "6285355614545";
+      const link = `https://wa.me/${noWa}?text=${encodeURIComponent(pesan)}`;
+      window.open(link, '_blank');
+    }
+  </script>
+</body>
+</html>
